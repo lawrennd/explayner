@@ -130,10 +130,29 @@ def main() -> None:
             "Defaults to the current working directory."
         ),
     )
+    parser.add_argument(
+        "--lint",
+        default=None,
+        metavar="SCENE_FILE",
+        help=(
+            "Also lint the Manim scene file's NAR.narrate() beat ids against "
+            "the YAMLs. Exits non-zero on mismatch. Compose with --dir to "
+            "point at an animation directory."
+        ),
+    )
     args = parser.parse_args()
 
     anim_dir = Path(args.dir).resolve() if args.dir else Path.cwd()
     compile_timings(anim_dir)
+
+    if args.lint:
+        from lint import lint as _lint  # local import keeps the default path light
+        scene_path = Path(args.lint).resolve()
+        narration_path = anim_dir / "narration.yml"
+        timings_path = anim_dir / "scene_timings.yml"
+        rc = _lint(scene_path, narration_path, timings_path)
+        if rc != 0:
+            sys.exit(rc)
 
 
 if __name__ == "__main__":
