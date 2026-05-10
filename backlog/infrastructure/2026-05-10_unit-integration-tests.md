@@ -3,6 +3,8 @@ id: "2026-05-10_unit-integration-tests"
 title: "Write unit and integration tests for compiler and NarrationTrack"
 status: "Ready"
 priority: "High"
+category: "infrastructure"
+owner: "Neil Lawrence"
 created: "2026-05-10"
 last_updated: "2026-05-10"
 related_cips: ["0001"]

@@ -3,6 +3,8 @@ id: "2026-05-10_compile-narration-script"
 title: "Implement compile_narration.py compiler"
 status: "Completed"
 priority: "High"
+category: "features"
+owner: "Neil Lawrence"
 created: "2026-05-10"
 last_updated: "2026-05-10"
 related_cips: ["0001"]

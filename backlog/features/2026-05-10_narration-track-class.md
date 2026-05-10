@@ -3,6 +3,8 @@ id: "2026-05-10_narration-track-class"
 title: "Implement NarrationTrack class with subtitle rendering"
 status: "Completed"
 priority: "High"
+category: "features"
+owner: "Neil Lawrence"
 created: "2026-05-10"
 last_updated: "2026-05-10"
 related_cips: ["0001"]
