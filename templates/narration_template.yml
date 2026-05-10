@@ -1,0 +1,53 @@
+# narration.yml — narration content for <animation-name>
+#
+# RULES:
+#   - This file contains ONLY narration text and WPM.
+#   - Do NOT add anim_duration, wait, or any timing values here.
+#   - Animation durations belong in scene_timings.yml.
+#   - After editing, recompile:  python ../compile_narration.py
+#
+# Beat IDs must exactly match the strings passed to NAR.narrate() in the
+# Manim scene file.
+
+wpm: 130   # global words-per-minute; override per beat with a local `wpm` key
+
+beats:
+
+  # ── Act 0: Prologue (optional) ────────────────────────────────────────────
+
+  act0_question:
+    text: >
+      Opening question or motivation.
+      Describe the problem the animation is about to solve.
+
+  # ── Act 1 ─────────────────────────────────────────────────────────────────
+
+  act1_intro_a:
+    text: >
+      Describe the first element that appears on screen.
+
+  act1_intro_b:
+    text: >
+      Describe the second element.
+
+  act1_main:
+    text: >
+      Narrate the primary animation of Act 1.
+      Keep to one coherent visual action per beat.
+      Split into _a / _b / _c if the visual has distinct sub-steps.
+
+  # ── Act 2 ─────────────────────────────────────────────────────────────────
+
+  act2_intro_a:
+    text: >
+      Transition: describe what changes on screen.
+
+  act2_main:
+    text: >
+      Narrate the primary animation of Act 2.
+
+  # ── Act 3 ─────────────────────────────────────────────────────────────────
+
+  act3_result:
+    text: >
+      Punchline or conclusion — the key equation or insight.

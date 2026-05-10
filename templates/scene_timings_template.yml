@@ -1,0 +1,27 @@
+# scene_timings.yml — animation durations for <animation-name>
+#
+# RULES:
+#   - This file contains ONLY anim_duration values — no narration text.
+#   - anim_duration is the total Manim run_time of all self.play() calls
+#     that execute BEFORE NAR.narrate(self, "beat_id") for that beat.
+#   - After editing, recompile:  python ../compile_narration.py
+#
+# The compiled wait = max(0.3, narr_duration - anim_duration).
+# Keep anim_duration in sync with the run_time= arguments in your Manim file.
+
+beats:
+
+  # ── Act 0: Prologue ───────────────────────────────────────────────────────
+  act0_question: 1.0    # e.g. Write(equation)
+
+  # ── Act 1 ─────────────────────────────────────────────────────────────────
+  act1_intro_a: 1.0    # e.g. LaggedStart Create(slots)
+  act1_intro_b: 0.5    # e.g. FadeIn element
+  act1_main:    2.0    # e.g. slide loop or ReplacementTransform
+
+  # ── Act 2 ─────────────────────────────────────────────────────────────────
+  act2_intro_a: 0.7    # e.g. FadeOut old + FadeIn new header
+  act2_main:    2.0    # e.g. ValueTracker animation
+
+  # ── Act 3 ─────────────────────────────────────────────────────────────────
+  act3_result:  1.0    # e.g. Write(result_formula)
