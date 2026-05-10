@@ -1,7 +1,7 @@
 ---
 id: "2026-05-10_unit-integration-tests"
 title: "Write unit and integration tests for compiler and NarrationTrack"
-status: "Ready"
+status: "Completed"
 priority: "High"
 category: "infrastructure"
 owner: "Neil Lawrence"
@@ -21,14 +21,14 @@ class, without requiring Manim to be installed.
 
 ## Acceptance Criteria
 
-- [ ] `pytest tests/` passes with no Manim dependency
-- [ ] Compiler: normal case produces correct `wait` values from known inputs
-- [ ] Compiler: beat in `narration.yml` but missing from `scene_timings.yml` → exits with error
-- [ ] Compiler: beat in `scene_timings.yml` but missing from `narration.yml` → warning, skipped in output
-- [ ] Compiler: per-beat `wpm` override produces correct `narr_duration`
-- [ ] `NarrationTrack`: `wait()` and `duration()` return correct floats from fixture YAML
-- [ ] `NarrationTrack`: importable without Manim installed
-- [ ] Integration: compile a two-beat fixture, verify full `timings.yml` output matches expected values
+- [x] `pytest tests/` passes with no Manim dependency
+- [x] Compiler: normal case produces correct `wait` values from known inputs
+- [x] Compiler: beat in `narration.yml` but missing from `scene_timings.yml` → exits with error
+- [x] Compiler: beat in `scene_timings.yml` but missing from `narration.yml` → warning, skipped in output
+- [x] Compiler: per-beat `wpm` override produces correct `narr_duration`
+- [x] `NarrationTrack`: `wait()` and `duration()` return correct floats from fixture YAML
+- [x] `NarrationTrack`: importable without Manim installed
+- [x] Integration: compile a two-beat fixture, verify full `timings.yml` output matches expected values
 
 ## Implementation Notes
 
@@ -45,3 +45,6 @@ class, without requiring Manim to be installed.
 
 ### 2026-05-10
 Task created. Outstanding item from CIP-0001 implementation checklist.
+20 tests written across tests/test_compile_narration.py (10 tests) and
+tests/test_narration.py (10 tests). All pass with no Manim dependency.
+Manim deferred-import pattern tested via sys.modules mock.
